@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Logger = DeathcardGenerator.Helpers.Logging.Logger;
 
 namespace TextureReplacer.Utility.Images
 {
@@ -20,7 +21,7 @@ namespace TextureReplacer.Utility.Images
 				sprite.name = fileName; // Name the sprite for easy identification
 				return sprite;
 			}
-			Debug.LogWarning($"Sprite creation failed for: {fileName} at path: {imagePath}");
+			Logger.Log("GetCustomImage", "Error", $"Sprite creation failed for: {fileName} at path: {imagePath}");
 			return null;
 		}
 	}

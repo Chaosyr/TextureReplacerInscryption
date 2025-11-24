@@ -31,7 +31,7 @@ namespace DeathcardGenerator.Helpers.Logging
 		/// <param name="level">The level to log with, see the above table for acceptable values.</param>
 		/// <param name="content">The content of the bit you want to log.</param>
 		/// <returns>The logged output</returns>
-		/// This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static void Log(string from, string level, string content)
 		{
 			if (level == "Error")

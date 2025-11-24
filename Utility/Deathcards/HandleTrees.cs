@@ -1,9 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using DeathcardGenerator.Helpers.Logging;
+using System.Collections.Generic;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using System.IO;
 using System.Reflection;
 using TextureReplacer.Configuration;
+using TimeElapsingConsolePlugin.Util;
 
 namespace TextureReplacer.Utility.Deathcards
 {
@@ -11,28 +13,31 @@ namespace TextureReplacer.Utility.Deathcards
 	{
 		public static List<List<Image<Rgba32>>> Peices = new List<List<Image<Rgba32>>>();
 		public static List<List<Image<Rgba32>>> EmissivePeices = new List<List<Image<Rgba32>>>();
-		public static List<List<Image<Rgba32>>> EmissivePeicesRightEradicated = new List<List<Image<Rgba32>>>();
 		
 		public static void LoadPeices()
 		{
+			Logger.Log("LoadPeices", "Info", "Clearing Lists");
+			Information information = Logging.StartWaitTime("List Clearence", "ms", "Texture Replacer");
 			Peices.Clear();
 			EmissivePeices.Clear();
-			EmissivePeicesRightEradicated.Clear();
+			Logging.StopWaitTime(information);
 			
-			foreach (string subPath in Directory.GetDirectories(Path.GetFullPath(TextureReplacer.DLLPath + "\\Deathcards" + $"\\{BasicConfiguration.deathcardSystem.Value}")))
+			foreach (string subPath in Directory.GetDirectories(Path.GetFullPath(TextureReplacer.ConfigPath + "\\Deathcards" + $"\\{BasicConfiguration.deathcardSystem.Value}")))
 			{
 				if (Path.GetFileName(subPath).StartsWith("RESERVED-"))
 				{
+					Logger.Log("LoadPeices", "Info", "Found a reserved prefixed item, skipping.                                                                                                             ");
 					continue;
 				}
+				Logger.Log("LoadPeices", "Info", $"Scanning through {Path.GetFileName(subPath)}.                                                                                                             ");
 				List<Image<Rgba32>> peices = new List<Image<Rgba32>>();
 				List<Image<Rgba32>> emissivepeices = new List<Image<Rgba32>>();
-				List<Image<Rgba32>> emissivepeicesnoright = new List<Image<Rgba32>>();
 				
 				foreach (string file in Directory.GetFiles(Path.GetFullPath(subPath)))
 				{
-					if (file.EndsWith(".png"))
+					if (file.EndsWith(".png") && !Path.GetFileName(file).StartsWith("RESERVED-"))
 					{
+						Logger.Log("LoadPeices", "Info", $"Found a piece item, named/at {file}.                         ");
 						peices.Add(Image.Load<Rgba32>(file));
 					}
 				}
@@ -42,27 +47,16 @@ namespace TextureReplacer.Utility.Deathcards
 				{
 					foreach (string file in Directory.GetFiles(emissiveFolder))
 					{
-						if (file.EndsWith(".png"))
+						if (file.EndsWith(".png") && !Path.GetFileName(file).StartsWith("RESERVED-"))
 						{
+							Logger.Log("LoadPeices", "Info", $"Found a piece item, named/at {file}.                         ");
 							emissivepeices.Add(Image.Load<Rgba32>(file));
 						}
 					}
 				}
 				
-				string noRightFolder = Path.Combine(subPath, emissiveFolder, "NoRight");
-				if (Directory.Exists(noRightFolder))
-				{
-					foreach (string file in Directory.GetFiles(noRightFolder))
-					{
-						if (file.EndsWith(".png"))
-						{
-							emissivepeicesnoright.Add(Image.Load<Rgba32>(file));
-						}
-					}
-				}
 				Peices.Add(peices);
 				EmissivePeices.Add(emissivepeices);
-				EmissivePeicesRightEradicated.Add(emissivepeicesnoright);
 			}
 		}
 	}

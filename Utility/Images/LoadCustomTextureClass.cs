@@ -1,5 +1,9 @@
-﻿using System.IO;
+﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
+using System;
+using System.IO;
 using UnityEngine;
+using Logger = DeathcardGenerator.Helpers.Logging.Logger;
 
 namespace TextureReplacer.Utility.Images
 {
@@ -11,7 +15,7 @@ namespace TextureReplacer.Utility.Images
 		/// <param name="fileName">The name of the file.</param>
 		/// <param name="imagePath">The path to the file.</param>
 		/// <returns>A Texture2D of the inputted Image</returns>
-		/// This code is provided by the amazing dark dragoon on nexus mods and discord.
+		/// <remarks>This code is provided by the amazing dark dragoon on nexus mods and discord.</remarks>
 		public static Texture2D LoadCustomTexture(string fileName, string imagePath)
 		{
 			string imageToLoad = Path.Combine(imagePath, fileName + ".png");
@@ -22,7 +26,7 @@ namespace TextureReplacer.Utility.Images
 				texture2D.LoadImage(data);
 				return texture2D;
 			}
-			Debug.LogWarning($"Texture not found at path: {imageToLoad}");
+			Logger.Log("LoadCustomTexture", "Error", $"Texture not found at path: {imageToLoad}");
 			return null;
 		}
 	}

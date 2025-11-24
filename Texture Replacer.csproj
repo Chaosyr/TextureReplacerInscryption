@@ -15,6 +15,7 @@
     <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
     <PackageReference Include="BepInEx.Core" Version="5.4.21" />
     <PackageReference Include="BepInEx.PluginInfoProps" Version="2.1.0" />
+    <PackageReference Include="CsvHelper" Version="33.1.0" />
     <PackageReference Include="SixLabors.ImageSharp" Version="2.1.12" />
     <PackageReference Include="UnityEngine.Modules" Version="2019.4.24" IncludeAssets="compile" />
     <PackageReference Include="Inscryption.GameLibs" Version="1.9.0-r.0" />
@@ -42,6 +43,11 @@
 		</Reference>
 		<Reference Include="Sirenix.Serialization">
 			<HintPath>lib\Sirenix.Serialization.dll</HintPath>
+			<Publicize>true</Publicize>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="TimeElapsingConsolePlugin">
+		    <HintPath>Lib\TimeElapsingConsolePlugin.dll</HintPath>
 			<Publicize>true</Publicize>
 			<Private>false</Private>
 		</Reference>
