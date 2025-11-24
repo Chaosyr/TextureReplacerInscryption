@@ -14,6 +14,11 @@ namespace TextureReplacer.Utility.Deathcards
 		public static List<List<Image<Rgba32>>> Peices = new List<List<Image<Rgba32>>>();
 		public static List<List<Image<Rgba32>>> EmissivePeices = new List<List<Image<Rgba32>>>();
 		
+		/// <summary>
+		/// Loads the Peices for the chosen deathcard system.
+		/// </summary>
+		/// <returns>A List of a Set of Peices for the base portrait and emissions which are constructed to this class.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static void LoadPeices()
 		{
 			Logger.Log("LoadPeices", "Info", "Clearing Lists");

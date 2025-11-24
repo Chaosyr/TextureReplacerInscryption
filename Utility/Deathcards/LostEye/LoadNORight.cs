@@ -12,6 +12,11 @@ namespace TextureReplacer.Utility.Deathcards.LostEye
 		public static Dictionary<string, List<bool>> subPaths = new Dictionary<string, List<bool>>();
 		public static Dictionary<string, List<bool>> subPathsEmissive = new Dictionary<string, List<bool>>();
 		
+		/// <summary>
+		/// Loads the subPaths, their Emissive variant and whether they should be included in LostEye and whether the LostEye should be inverted from RESERVED-NORIGHT.txt
+		/// </summary>
+		/// <returns>A Dictionary of Path -> List of Bool for the SubPaths and Emissives under the SubPaths.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static void Load()
 		{
 			Information information = Logging.StartWaitTime("List Clearence", "ms", "Texture Replacer");

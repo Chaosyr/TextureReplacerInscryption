@@ -20,6 +20,13 @@ namespace TextureReplacer.PATCHES.Deathcards
 	[HarmonyPatch]
 	public class DeathCardPortraitPatches
 	{
+		/// <summary>
+		/// Patches Apply Card Info, to handle the new logic of randomized portraits/presets and loading/writing saves for them.
+		/// </summary>
+		/// <param name="card">The referenced card in which we take the mods from to use in our portrait logic.</param>
+		/// <param name="__instance">The base class that the patchs function comes from.</param>
+		/// <returns>A displayed death card portrait applyed to the card info.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		[HarmonyPrefix, HarmonyPatch(typeof(DeathCardPortrait), nameof(DeathCardPortrait.ApplyCardInfo))]
 		public static bool ApplyCardInfoPrepatch(ref CardInfo card, DeathCardPortrait __instance)
 		{
@@ -134,7 +141,17 @@ namespace TextureReplacer.PATCHES.Deathcards
 			}
 			return true;
 		}
-
+		
+		/// <summary>
+		/// Patches Display Face, to handle the new logic of randomized portraits.
+		/// </summary>
+		/// <param name="headType">A unused reference to the current figurines head.</param>
+		/// <param name="mouthIndex">A unused reference to the current mouth number.</param>
+		/// <param name="eyesIndex">A unused reference to the current eye number.</param>
+		/// <param name="lostEye">A unused reference to the current lost eye state</param>
+		/// <param name="__instance">The base class that the patchs function comes from.</param>
+		/// <returns>A displayed death card portrait applyed to the card info.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		[HarmonyPrefix, HarmonyPatch(typeof(DeathCardPortrait), nameof(DeathCardPortrait.DisplayFace))]
 		public static bool DisplayFacePrepatch(ref CompositeFigurine.FigurineType headType, ref int mouthIndex, ref int eyesIndex, ref bool lostEye, DeathCardPortrait __instance)
 		{

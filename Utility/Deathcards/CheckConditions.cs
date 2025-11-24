@@ -7,6 +7,14 @@ namespace TextureReplacer.Utility.Deathcards
 {
 	public class CheckConditions
 	{
+		/// <summary>
+		/// Checks whether the passed in cardmods match the passed in conditions. NOTE FOR MODDERS, FOR THINGS HANDLED BY API'S DEATHCARDSYSTEM YOU WILL NEED TO PATCH YOUR CONDITIONS INTO MINE.
+		/// </summary>
+		/// <param name="name">The name to check against the card modification name.</param>
+		/// <param name="conditions">The conditions to check against the modifications.</param>
+		/// <param name="modificationInfo">The modifications to check against the conditions.</param>
+		/// <returns>A true or false for whether the conditions and cardmods match.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static bool Check(string name, Conditions conditions, CardModificationInfo modificationInfo)
 		{
 			Logger.Log("Check", "Info", $"Name Check Evaluates to {name == modificationInfo.nameReplacement}");

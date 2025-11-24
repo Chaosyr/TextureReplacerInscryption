@@ -8,6 +8,11 @@ namespace TextureReplacer.Utility.Deathcards
 {
 	public class ChooseRandomPeices
 	{
+		/// <summary>
+		/// Gets a randomized portrait peice and emission peice to add to a finalized set which we pass back.
+		/// </summary>
+		/// <returns>A list of emission and portrait peices to compile.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static (List<Image<Rgba32>>, List<Image<Rgba32>>) PeiceSelection()
 		{
 			Logger.Log("PeiceSelection", "Info", "Randomly selecting peices from the pool.");

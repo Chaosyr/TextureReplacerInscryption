@@ -17,6 +17,11 @@ namespace TextureReplacer.Utility.Deathcards.Saves
 		public static Dictionary<string, SavedImage> saveimagals = new Dictionary<string, SavedImage>();
 		public static List<string> savedNames = new List<string>();
 
+		/// <summary>
+		/// Loads the saved names, images and conditions
+		/// </summary>
+		/// <returns>A Dictionary of Name -> Condtions, Name -> SavedImage and a List of Names all Constructed to this class.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static void Load()
 		{
 			Information information = Logging.StartWaitTime("List Clearence", "ms", "Texture Replacer");

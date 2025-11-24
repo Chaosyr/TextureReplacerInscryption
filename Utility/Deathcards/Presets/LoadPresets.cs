@@ -15,6 +15,11 @@ namespace TextureReplacer.Utility.Deathcards.Presets
 		public static Dictionary<string, Preset> presetals = new Dictionary<string, Preset>();
 		public static List<string> presetNames = new List<string>();
 		
+		/// <summary>
+		/// Loads the presets, names, and conditions.
+		/// </summary>
+		/// <returns>A Dictionary of Name -> Preset, Name -> Condtions, and a List of Names.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static void load()
 		{
 			Information information = Logging.StartWaitTime("List Clearence", "ms", "Texture Replacer");

@@ -14,6 +14,14 @@ namespace TextureReplacer.Utility.Deathcards.LostEye
 {
 	public class HandleLostEye
 	{
+		/// <summary>
+		/// Handles the case of a lost eye
+		/// </summary>
+		/// <param name="basePortrait">The base portrait in which the lost eye will take affect to.</param>
+		/// <param name="baseEmission">The base emission in which the lost eye will take affect to.</param>
+		/// <return name="basePortrait">The base portrait after the lost right eye applies.</return>
+		/// <return name="baseEmission">The base emission after the lost right eye applies.</return>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static (Image<Rgba32> basePortrait, Image<Rgba32> baseEmission) LOSTMAEYE(Image<Rgba32> basePortrait, Image<Rgba32> baseEmission)
 		{
 			string basePath = Path.GetFullPath(TextureReplacer.ConfigPath + "\\Deathcards" + $"\\{BasicConfiguration.deathcardSystem.Value}");

@@ -1,35 +1,22 @@
 ﻿using BepInEx.Configuration;
-using DeathcardGenerator.Helpers.Logging;
 using System;
-using System.Threading.Tasks;
-using TextureReplacer.Configuration;
-using TextureReplacer.Utility.Deathcards;
-using TextureReplacer.Utility.Deathcards.LostEye;
-using TextureReplacer.Utility.Deathcards.Presets;
-using TextureReplacer.Utility.Deathcards.Saves;
-using TimeElapsingConsolePlugin.Util;
 
 namespace TextureReplacer.Utility.Reloading
 {
 	public class ReloadClass
 	{
-		public static void Initialize()
+		/// <summary>
+		/// Initializes config values to the associated reload methods.
+		/// </summary>
+		/// <param name="reloader">The Reloader to utilize for Reloading.</param>
+		/// <param name="configs">The entries to associate with the Reloader</param>
+		/// <returns>The passed in configs associated with the passed in reloader</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
+		public static void Initialize<T>(EventHandler reloader, params ConfigEntry<T>[] configs)
 		{
-			BasicConfiguration.enableDeathcardReplacement.SettingChanged += ReloadDeathcards;
-			BasicConfiguration.deathcardSystem.SettingChanged += ReloadDeathcards;
-		}
-
-		public static void ReloadDeathcards (object sender, EventArgs args)
-		{
-			if (BasicConfiguration.enableDeathcardReplacement.Value)
+			foreach (var config in configs)
 			{
-				Logger.Log("Reload", "Info", $"Spotted a change in configuration specifically {((ConfigEntryBase)sender).Definition.Key} for Deathcards, reloading base directories associated with Deathcards Please Hold...");
-				Information info2 = Logging.StartWaitTime("Handling Local Files; Deathcards", "ms", "Texture Replacer");
-				LoadNORight.Load();
-				HandleTrees.LoadPeices();
-				LoadPresets.load();
-				LoadSaves.Load();
-				Logging.StopWaitTime(info2);
+				config.SettingChanged += reloader;
 			}
 		}
 	}

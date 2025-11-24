@@ -12,6 +12,15 @@ namespace TextureReplacer.Utility.Deathcards
 {
 	public class CompilePortrait
 	{
+		/// <summary>
+		/// Compiles the Portrait and Emission for the deathcard.
+		/// </summary>
+		/// <param name="compiledPieces">The compiled set of peices for the base portrait.</param>
+		/// <param name="compiledEPieces">The compiled set of peices for the emission.</param>
+		/// <param name="Name">The name to associate with the portrait in our cases its just deathcardtemp.</param>
+		/// <param name="Losteye">A bool that allows us to determine whether to handle the eye being lost or not.</param>
+		/// <returns>A saved emission and portrait.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static void compile(List<Image<Rgba32>> compiledPieces, List<Image<Rgba32>> compiledEPieces, string Name, bool Losteye)
 		{
 			Logger.Log("Compile", "Info", "Compiling Deathcard Portrait.");

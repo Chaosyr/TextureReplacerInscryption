@@ -49,6 +49,7 @@ namespace TextureReplacer
             DeathcardGenerator.Helpers.Logging.Logger.Log("Texture Replacer", "Info", $"Patching...");
             Information info3 = Logging.StartWaitTime("Patching The Game", "ms", "Texture Replacer");
             Harmony.PatchAll(typeof(DeathCardPortraitPatches));
+            Harmony.PatchAll(typeof(SaveFilePatches));
             Logging.StopWaitTime(info3);
         }
     }

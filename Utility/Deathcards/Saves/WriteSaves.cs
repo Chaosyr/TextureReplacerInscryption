@@ -8,6 +8,14 @@ namespace TextureReplacer.Utility.Deathcards.Saves
 {
 	public class WriteSaves
 	{
+		/// <summary>
+		/// Writes the save for the deathcard, conditions and portraits association.
+		/// </summary>
+		/// <param name="mods">The cardmods.</param>
+		/// <param name="Portrait">The base64 portrait.</param>
+		/// <param name="PortraitEmission">The base64 portrait emission.</param>
+		/// <returns>A saved name -> conditions -> portraits association.</returns>
+		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
 		public static void Write(CardModificationInfo mods, string Portrait, string PortraitEmission)
 		{
 			string basePath = Path.GetFullPath(TextureReplacer.ConfigPath + "\\Deathcards" + $"\\{BasicConfiguration.deathcardSystem.Value}");
