@@ -13,7 +13,7 @@ namespace TextureReplacer.Utility.Deathcards.LostEye
 		public static Dictionary<string, List<bool>> subPathsEmissive = new Dictionary<string, List<bool>>();
 		
 		/// <summary>
-		/// Loads the subPaths, their Emissive variant and whether they should be included in LostEye and whether the LostEye should be inverted from RESERVED-NORIGHT.txt
+		/// Loads the subPaths, their Emissive variant and whether they should be included in LostEye and whether the LostEye should be inverted from RESERVED-NORIGHT
 		/// </summary>
 		/// <returns>A Dictionary of Path -> List of Bool for the SubPaths and Emissives under the SubPaths.</returns>
 		/// <remarks>This code is provided by Creator/Chaosyr/SaxbyMod/The Stoat Lord.</remarks>
@@ -25,10 +25,10 @@ namespace TextureReplacer.Utility.Deathcards.LostEye
 			Logging.StopWaitTime(information);
 			
 			string basePath = Path.GetFullPath(TextureReplacer.ConfigPath + "\\Deathcards" + $"\\{BasicConfiguration.deathcardSystem.Value}");
-			string fileName = "RESERVED-NORIGHT.txt";
+			string fileName = "RESERVED-NORIGHT";
 			string FULLPATH = Path.GetFullPath(basePath + $"\\{fileName}");
 
-			Logger.Log("LoadNORIGHT", "Info", "Parsing the NoRight.txt provided.");
+			Logger.Log("LoadNORIGHT", "Info", "Parsing the NoRight that was provided.");
 			foreach (string line in File.ReadAllLines(FULLPATH))
 			{
 				List<bool> subPathBools = new List<bool>();
